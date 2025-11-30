@@ -167,10 +167,11 @@ agent = NodePath("../../NavigationAgent2D")
 vel = NodePath("../../VelocityComponent")
 
 [node name="ChaseTimer" type="Timer" parent="State Machines/Chase"]
-wait_time = 5.0
+wait_time = 10.0
 autostart = true
 
 [node name="NavUpdateTime" type="Timer" parent="State Machines/Chase"]
+wait_time = 0.5
 autostart = true
 
 [node name="Idle" type="Node" parent="State Machines"]
@@ -215,7 +216,8 @@ metadata/_edit_lock_ = true
 
 [node name="attack_ray" type="RayCast2D" parent="AttackComponent"]
 rotation = 1.5708
-target_position = Vector2(9.53674e-07, 23)
+scale = Vector2(9, 9)
+target_position = Vector2(-1.20666e-05, -3.33333)
 
 [connection signal="timeout" from="State Machines/Chase/ChaseTimer" to="State Machines/Chase" method="_on_chase_timer_timeout"]
 [connection signal="timeout" from="State Machines/Chase/NavUpdateTime" to="State Machines/Chase" method="_on_nav_update_time_timeout"]

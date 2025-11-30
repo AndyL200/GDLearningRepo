@@ -4703,7 +4703,6 @@ offset_top = 150.0
 offset_right = 20.0
 offset_bottom = 173.0
 grow_horizontal = 2
-text = "ACT 1 : START"
 
 [node name="TitleCardTimer" type="Timer" parent="ActCardComponent"]
 one_shot = true

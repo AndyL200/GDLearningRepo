@@ -17,19 +17,16 @@ func on_enter() -> void:
 	$NavUpdateTime.start()
 
 func physics_update(delta: float) -> void:
-	if agent.is_navigation_finished() or attacking:
+	if agent.is_navigation_finished():
 		return
 		
 	var dir = body.position.direction_to(agent.get_next_path_position())
 	var angle = atan2(dir.y, dir.x)
-	dir.y = 0
-	vel.vel = dir * speed
+	vel.vel = Vector2(dir.x * speed, dir.y)
 	if abs(angle) > 45:
 		body.jump()
 	if (body.position > agent.target_position - Vector2.LEFT*100 and body.position <= agent.target_position) or (body.position > agent.target_position + Vector2.LEFT*100 and body.position <= agent.target_position):
-		attacking = true
-		await body.attack()
-		attacking = false
+		body.attack()
 	#body.move_and_slide()
 
 

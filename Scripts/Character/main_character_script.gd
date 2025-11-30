@@ -110,7 +110,7 @@ func set_animation(anim : String = ""):
 		curr_anim = ""
 
 
-func ready() -> void:
+func _ready() -> void:
 	await get_tree().process_frame
 	startingPos = position
 	jumpHeight = GameManager.jump
@@ -118,6 +118,8 @@ func ready() -> void:
 	GameManager.upgrade.connect(upgrade)
 	GameManager.level_death.connect(death)
 	upgrade()
+	if GameManager.movePenalty:
+		moveSpeed -= 50
 	pass
 func upgrade() -> void:
 	atk.damage = GameManager.atk
@@ -169,5 +171,5 @@ func death() -> void:
 	processing = false
 	animations.play("death")
 	await animations.animation_finished
-	GameManager.death_state.emit()
+	GameManager.death_state()
 	pass # Replace with function body.

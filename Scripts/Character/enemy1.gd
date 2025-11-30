@@ -20,16 +20,16 @@ func horizontal_movement(delta : float) -> void:
 #called by state machine
 func attack() -> void:
 	var d = atk.damage
-	attack_ray.rotation = rotation + 90
 	curr_anim = "attack"
 	if attack_ray.is_colliding():
 		var collide = attack_ray.get_collider()
-		if collide:
-			if collide is MC:
-				GameManager.lives_decrease()
-			elif collide and Enemy:
-				var h = collide.get_health_component()
-				h.Damage(d)
+		#if collide:
+			#if collide is MC:
+				#GameManager.lives_decrease()
+				#print(GameManager.lives)
+			#elif collide and Enemy:
+			#var h = collide.get_health_component()
+				#h.Damage(d)
 func set_animation(animation : String = curr_anim) -> void:
 	if animation == "_":
 		return
@@ -55,7 +55,13 @@ func _physics_process(delta: float) -> void:
 	vertical_movement(delta)
 	horizontal_movement(delta)
 	set_animation(curr_anim)
+	flip()
 	move_and_slide()
+func flip() -> void:
+	if velocity.x < 0.0:
+		$AttackComponent/attack_ray.scale.y = -9
+	elif velocity.x > 0.0:
+		$AttackComponent/attack_ray.scale.y = 9
 
 func get_health_component():
 	return $HealthComponent

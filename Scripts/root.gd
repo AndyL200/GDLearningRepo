@@ -7,9 +7,7 @@ extends Control
 var GameOver : Control
 
 func _ready() -> void:
-	GameManager.death_state.connect(respawner)
-	GameOver = $GameOver
-	remove_child(GameOver)
+	pass
 
 func act_end(a : ACT) -> void:
 	if act > acts.size():
@@ -24,18 +22,4 @@ func act_end(a : ACT) -> void:
 
 func _on_act_end_act(a: ACT) -> void:
 	act_end(a)
-	pass # Replace with function body.
-
-func respawner() -> void:
-	add_child(GameOver)
-
-func _on_button_pressed() -> void:
-	GameManager.respawn.emit()
-	remove_child(GameOver)
-	pass # Replace with function body.
-
-
-func _on_button_2_pressed() -> void:
-	GameManager.quit()
-	remove_child(GameOver)
 	pass # Replace with function body.

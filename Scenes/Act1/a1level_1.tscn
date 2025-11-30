@@ -1,4 +1,4 @@
-[gd_scene load_steps=38 format=4 uid="uid://35ca40121s4p"]
+[gd_scene load_steps=42 format=4 uid="uid://35ca40121s4p"]
 
 [ext_resource type="Script" uid="uid://o8fla63cdgq5" path="res://Scripts/Act1/a_1_level1.gd" id="1_uv8do"]
 [ext_resource type="Texture2D" uid="uid://dd0bog12ylhre" path="res://Assets/Tileset/stringstar fields/tileset.png" id="1_xfk5q"]
@@ -377,6 +377,58 @@ _data = {
 &"fade_out": SubResource("Animation_b6bbv")
 }
 
+[sub_resource type="Animation" id="Animation_bh7a2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../visUp:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_8vbw4"]
+resource_name = "origin"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../visUp:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ouirl"]
+resource_name = "upgrade"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../visUp:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ncpoe"]
+_data = {
+&"RESET": SubResource("Animation_bh7a2"),
+&"origin": SubResource("Animation_8vbw4"),
+&"upgrade": SubResource("Animation_ouirl")
+}
+
 [node name="Level1" type="Node2D"]
 script = ExtResource("1_uv8do")
 metadata/_edit_lock_ = true
@@ -538,8 +590,8 @@ position = Vector2(600, 660)
 [node name="floor_collide" type="CollisionShape2D" parent="LevelEndComponent/level_floor"]
 shape = SubResource("RectangleShape2D_2yoyw")
 
-[node name="upgrade_stations" parent="LevelEndComponent/level_floor" instance=ExtResource("11_2yoyw")]
-position = Vector2(57, -93)
+[node name="upgrade_stations" parent="LevelEndComponent" instance=ExtResource("11_2yoyw")]
+position = Vector2(657, 567)
 upgrade = "visual"
 
 [node name="TransitionComponent" type="Node" parent="." node_paths=PackedStringArray("transition_control", "animation_player")]
@@ -574,6 +626,27 @@ position = Vector2(499, 568)
 
 [node name="Coin3" parent="." instance=ExtResource("12_b6bbv")]
 position = Vector2(700, 252)
+
+[node name="visUp" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 599.0
+offset_top = 532.0
+offset_right = 639.0
+offset_bottom = 572.0
+
+[node name="VisUp" type="Label" parent="visUp"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Sight Up
+Movement Down"
+
+[node name="upgradeAnimation" type="AnimationPlayer" parent="."]
+root_node = NodePath("../LevelEndComponent/upgrade_stations")
+libraries = {
+&"": SubResource("AnimationLibrary_ncpoe")
+}
 
 [connection signal="change_level" from="LevelEndComponent" to="." method="_on_level_end_component_change_level"]
 [connection signal="body_entered" from="LevelEndComponent/Area2D" to="LevelEndComponent" method="_on_area_2d_body_entered"]
